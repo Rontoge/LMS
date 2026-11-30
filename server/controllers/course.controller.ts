@@ -109,7 +109,7 @@ export const getSingleCourse = catchAsyncErrors(
           "-courseData.videoUrl  -courseData.suggestion -courseData.questions -courseData.links",
         );
 
-        await redis.set(`course:${courseId}`, JSON.stringify(course));
+        await redis.set(`course:${courseId}`, JSON.stringify(course) , "EX", 604800); // Cache for 7 days
         res.status(200).json({
           success: true,
           course,
